@@ -20,6 +20,10 @@ def main():
         raise SystemExit("entry line must not be only whitespace")
     if "\n" in line or "\r" in line:
         raise SystemExit("entry must be exactly one line")
+    if any(ord(ch) < 32 for ch in line):
+        raise SystemExit("entry must not contain control characters")
+    if line != line.strip():
+        raise SystemExit("entry must not start or end with whitespace")
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as handle:
